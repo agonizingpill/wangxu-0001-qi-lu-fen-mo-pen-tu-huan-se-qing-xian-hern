@@ -48,6 +48,7 @@ curl -fsS http://127.0.0.1:18420/auth/login \
 | 隔离及试片 | `POST /changeovers/{code}/isolation`、`POST /changeovers/{code}/coupons`、`GET /changeovers/{code}/cleanout` | 每轮引用唯一已封隔离桶，只登记一张试片，留存各轮证据 |
 | 标样与模型 | `GET /calibration/coverage`、`POST /calibration/references`、`GET /jobs/{job_id}` | 标样以唯一编号追加；词汇覆盖、样本量和标签双类是计算条件 |
 | 首件与交接 | `POST /changeovers/{code}/first-article`、`GET /changeovers/{code}/handoff` | 首件须独立于试片人员、与当前轮和目标颜色一致；色差 ≤1.0 且异色点 ≤2 |
+| 旧粉返用 | `GET/POST /reuse-orders`、`GET /reuse-orders/{code}`、`POST /reuse-orders/{code}/issue`、`POST /reuse-orders/{code}/cancel` | 只用旧色相符且试片已出分的桶，取粉克数乘试片夹色概率合计为风险克数，按最低风险配粉；凑不齐或超上限不留粉；同桶预留与实发合计不超原桶实重；撤单只退未发克数；发料中断可按原单恢复，重试不重复扣已发克数，结果列各桶实发克数 |
 
 ## 模型口径
 
